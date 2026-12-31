@@ -10,7 +10,8 @@ server.on('request', function request(req, res) {
   const body = http.STATUS_CODES[426];
 
   res.writeHead(426, {
-    Connection: 'close',
+    Upgrade: 'websocket',
+    Connection: 'Upgrade',
     'Content-Length': body.length,
     'Content-Type': 'text/plain'
   });
